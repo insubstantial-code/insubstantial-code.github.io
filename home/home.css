@@ -1,0 +1,12 @@
+.immagine {
+	text-align: center;
+	max-width:15em;
+	height:auto;
+}
+body {
+	font-family: Arial,Helvetica,Sans-Serif;
+	color: #afafaf;
+	font-size: 15pt; 
+	background: #466464;
+
+}

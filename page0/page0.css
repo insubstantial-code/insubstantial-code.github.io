@@ -1,0 +1,32 @@
+.immagine {
+	text-align: left;
+	max-width:15em;
+	height:auto;
+}
+
+body {
+	font-family: Arial,Helvetica,Sans-Serif;
+	font-size: 15pt; 
+	text-align: left;
+	background-image: url("../images/background_paper.jpg");
+	background-repeat: no-repeat;
+	background-size: cover;
+	background-position: center;
+	background-attachment: fixed;
+}
+
+.bold {
+	font-weight: bold;
+}
+
+.italic {
+	font-style: italic;
+}
+
+.underline {
+	text-decoration: underline;
+}
+
+.piccolo {
+	font-size: 10pt; 
+}
