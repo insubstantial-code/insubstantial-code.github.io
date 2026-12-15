@@ -2,6 +2,7 @@
 <html>
 	<head>
 		<title>Reindirizzamento...</title>
+		<!-- questa riga effettua il reindirizzamento lato client -->
 		<meta http-equiv="refresh" content="30; url=home/home.html">
 		<link rel="stylesheet" href="index.css">
 		<script
@@ -13,6 +14,10 @@
 	</head>
 	<body>
 		<script>
+			/*la funzione e' eseguita ogni 1000ms, finche' il contatore arriva a zero.
+			Non esegue il reindirizzamemto, e' solo visualizzazione di un conto alla
+			rovescia
+			*/
 			let timeleft = 30;
 			const timer = setInterval(() => {
 				document.getElementById("contatore").textContent = timeleft;

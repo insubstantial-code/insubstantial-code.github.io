@@ -5,10 +5,7 @@
 </head>
 	<body>
 		<h2>Il gioco della vita</h2>
-		<p class="piccolo">
-			<a href="https://en.wikipedia.org/wiki/Conway's_Game_of_Life">Info</a>
-		</p>
-		<p>Muovi lentamente il mouse sopra la coltura</p>
+		<p style="color: green;">Muovi lentamente il mouse sopra la coltura</p>
 		<table id="tabella"></table>
 		<table>
 			<style>
@@ -24,8 +21,18 @@
 					<button id="stop">stop</button>
 				</td>
 			</tr>
+			
 		</table>
+		<iframe
+			src="https://en.wikipedia.org/wiki/Conway's_Game_of_Life"
+			title="Esempio IFRAME"
+			width="600"
+			height="400"
+			loading="lazy"
+			style="border: none;"
+		></iframe>
 		<script>
+			/*Nota: funzioni generate con LLM*/
 			const R = 75;
 			const C = 75;
 			const tabella_obj = document.getElementById('tabella');
@@ -36,7 +43,15 @@
 			let state = []; // matrice di booleane
 
 			function init() {
-				console.log('init');
+				/*
+				genero dinamicamente le celle della tabella come oggetti
+				ai quali vengono ancorati 'even listener' per rilevare il
+				passaggio del mouse.
+				L'evento causa il cambio di colore e la modifica di una
+				variabile boolena nella matrice 'state'.
+				Infine viene avviato un timer che richiama 'step'
+				ogni 100ms
+				*/
 				tabella_obj.innerHTML = '';
 				cells = [];
 				state = [];
@@ -63,6 +78,7 @@
 			}
 
 			function countNeighbors(r, c) {
+				/*conta le celle vive vicino a una determinata cella*/
 				let count = 0;
 				for (let i = -1; i <= 1; i++) {
 					for (let j = -1; j <= 1; j++) {
@@ -77,9 +93,10 @@
 			}
 
 			function step() {
-				console.log('step');
+				/*creo una matrice di boolenane 'false' delle dimensioni di 'state'*/
 				const next = state.map(row => row.map(() => false));
 
+				/*aggiorno 'next' applicando le regole del gioco della vita*/
 				for (let r = 0; r < R; r++) {
 					for (let c = 0; c < C; c++) {
 						const n = countNeighbors(r, c);
@@ -91,14 +108,13 @@
 					}
 				}
 
-				// applico agli oggetti <td>
+				// aggiorno le celle con il nuovo stato 'next'
 				for (let r = 0; r < R; r++) {
 					for (let c = 0; c < C; c++) {
 						cells[r][c].classList.toggle('alive', next[r][c]);
 					}
 				}
 				state = next;
-				// setInterval(step, 100);
 			}
 			ricomincia.addEventListener('click', () => {
 				console.log('clear');

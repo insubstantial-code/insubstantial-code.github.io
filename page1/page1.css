@@ -20,11 +20,11 @@ table {
 td {
 	width: 3px;
 	height: 3px;
-	background-color: #f0f0f0;
+	background-color: #3d916c;
 	cursor: pointer;
 }
 td.alive {
-	background-color: #ff0000;
+	background-color: #e3e65f;
 }
 button {
 	padding: 10px 20px;
